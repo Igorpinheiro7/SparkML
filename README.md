@@ -7,9 +7,9 @@
 ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
 
-Repositório criado para armazenar projetos práticos desenvolvidos na disciplina de **Big Data I** da **UNICAMP** (Prof. Ulisses Martins Dias)[cite: 1]. 
+Repositório criado para armazenar projetos práticos desenvolvidos na disciplina de **Big Data I** da **UNICAMP** (Prof. Ulisses Martins Dias). 
 
-Este projeto apresenta um **Pipeline de Aprendizado Supervisionado utilizando PySpark MLlib** para detectar transações fraudulentas em um cenário de dados altamente desbalanceados[cite: 1]. Atualmente, o repositório contém o **modelo Baseline** (sem *tuning* de hiperparâmetros), que servirá como ponto de partida para futuras iterações e comparações com outros algoritmos[cite: 1].
+Este projeto apresenta um **Pipeline de Aprendizado Supervisionado utilizando PySpark MLlib** para detectar transações fraudulentas em um cenário de dados altamente desbalanceados. Atualmente, o repositório contém o **modelo Baseline** (sem *tuning* de hiperparâmetros), que servirá como ponto de partida para futuras iterações e comparações com outros algoritmos.
 
 ---
 
@@ -42,7 +42,7 @@ O fluxo de Machine Learning foi construído utilizando a API de `Pipeline` do Sp
 
 ## 📈 Resultados do Modelo Baseline
 
-Por se tratar de um dataset onde a grande maioria das transações é legítima, **olhar apenas para a Acurácia (99,94%) é uma armadilha**[cite: 1]. Um modelo que previsse apenas transações normais teria uma acurácia altíssima, mas falharia em seu objetivo principal.
+Por se tratar de um dataset onde a grande maioria das transações é legítima, **olhar apenas para a Acurácia (99,94%) é uma armadilha**. Um modelo que previsse apenas transações normais teria uma acurácia altíssima, mas falharia em seu objetivo principal.
 
 Por isso, a avaliação foi direcionada para a **classe minoritária (`Class = 1`, Fraude)**:
 
