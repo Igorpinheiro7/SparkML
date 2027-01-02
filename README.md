@@ -12,28 +12,28 @@ Este projeto apresenta um **Pipeline de Aprendizado Supervisionado utilizando Py
 
 ## 📊 Sobre o Dataset
 
-Os dados utilizados vêm do clássico conjunto **Credit Card Fraud Detection**, disponível no Kaggle[cite: 1]. 
+Os dados utilizados vêm do clássico conjunto **Credit Card Fraud Detection**, disponível no Kaggle. 
 
-> **⚠️ Importante:** Devido ao tamanho do arquivo, o `creditcard.csv` **não** foi enviado para este repositório. Para executar o notebook, faça o download diretamente pelo link abaixo e coloque o arquivo na raiz do projeto[cite: 1]:
-> * 🔗 **[Download no Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)**[cite: 1]
+> **⚠️ Importante:** Devido ao tamanho do arquivo, o `creditcard.csv` **não** foi enviado para este repositório. Para executar o notebook, faça o download diretamente pelo link abaixo e coloque o arquivo na raiz do projeto:
+> * 🔗 **[Download no Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)**
 
 ### Dicionário de Dados
-O dataset contém **284.807 transações** divididas em 31 colunas[cite: 1]:
-* `Time`: Tempo decorrido em segundos entre a transação e a primeira transação do dataset[cite: 1].
-* `V1` a `V28`: Variáveis numéricas resultantes de uma transformação PCA (dados sensíveis anonimizados)[cite: 1].
-* `Amount`: Valor financeiro da transação[cite: 1].
-* `Class` *(Target)*: `0` = Transação legítima | `1` = Transação fraudulenta[cite: 1].
+O dataset contém **284.807 transações** divididas em 31 colunas:
+* `Time`: Tempo decorrido em segundos entre a transação e a primeira transação do dataset.
+* `V1` a `V28`: Variáveis numéricas resultantes de uma transformação PCA (dados sensíveis anonimizados).
+* `Amount`: Valor financeiro da transação.
+* `Class` *(Target)*: `0` = Transação legítima | `1` = Transação fraudulenta.
 
 ---
 
 ## ⚙️ Arquitetura do Pipeline (PySpark)
 
-O fluxo de Machine Learning foi construído utilizando a API de `Pipeline` do Spark ML para garantir reprodutibilidade e organização[cite: 1]:
+O fluxo de Machine Learning foi construído utilizando a API de `Pipeline` do Spark ML para garantir reprodutibilidade e organização:
 
-1. **Ingestão e Inspeção:** Leitura do CSV com `inferSchema=True` e verificação das 284.807 linhas[cite: 1].
-2. **Pré-processamento (`VectorAssembler`):** Agrupamento das 30 variáveis numéricas (`Amount`, `Time`, `V1`–`V28`) em uma única coluna vetorial chamada `features`[cite: 1].
-3. **Divisão dos Dados:** Split aleatório de **80% para treino** (227.834 linhas) e **20% para validação** (56.973 linhas), com `seed=42`[cite: 1].
-4. **Modelagem (Baseline):** `RandomForestClassifier` configurado com `numTrees=50`[cite: 1].
+1. **Ingestão e Inspeção:** Leitura do CSV com `inferSchema=True` e verificação das 284.807 linhas.
+2. **Pré-processamento (`VectorAssembler`):** Agrupamento das 30 variáveis numéricas (`Amount`, `Time`, `V1`–`V28`) em uma única coluna vetorial chamada `features`.
+3. **Divisão dos Dados:** Split aleatório de **80% para treino** (227.834 linhas) e **20% para validação** (56.973 linhas), com `seed=42`.
+4. **Modelagem (Baseline):** `RandomForestClassifier` configurado com `numTrees=50`.
 
 ---
 
@@ -41,16 +41,16 @@ O fluxo de Machine Learning foi construído utilizando a API de `Pipeline` do Sp
 
 Por se tratar de um dataset onde a grande maioria das transações é legítima, **olhar apenas para a Acurácia (99,94%) é uma armadilha**[cite: 1]. Um modelo que previsse apenas transações normais teria uma acurácia altíssima, mas falharia em seu objetivo principal.
 
-Por isso, a avaliação foi direcionada para a **classe minoritária (`Class = 1`, Fraude)**[cite: 1]:
+Por isso, a avaliação foi direcionada para a **classe minoritária (`Class = 1`, Fraude)**:
 
 | Métrica | Valor | Foco |
 | :--- | :---: | :--- |
-| **Accuracy (Global)** | `99.94%` (`0.999403`) | Apenas referência geral (enganosa em dados desbalanceados)[cite: 1] |
-| **F1 Ponderado (Global)** | `99.94%` (`0.999380`) | Média ponderada considerando o desbalanceamento[cite: 1] |
-| **PR-AUC** | **`0.7661`** | Principal métrica para dados desbalanceados[cite: 1] |
-| **Precision (Fraude)** | **`0.8810`** | Dos alertas de fraude emitidos, 88,1% eram realmente fraudes[cite: 1] |
-| **Recall (Fraude)** | **`0.7551`** | O modelo conseguiu capturar 75,5% de todas as fraudes reais[cite: 1] |
-| **F1-Score (Fraude)** | **`0.8132`** | Equilíbrio harmônico entre Precision e Recall na classe alvo[cite: 1] |
+| **Accuracy (Global)** | `99.94%` (`0.999403`) | Apenas referência geral (enganosa em dados desbalanceados) |
+| **F1 Ponderado (Global)** | `99.94%` (`0.999380`) | Média ponderada considerando o desbalanceamento |
+| **PR-AUC** | **`0.7661`** | Principal métrica para dados desbalanceados |
+| **Precision (Fraude)** | **`0.8810`** | Dos alertas de fraude emitidos, 88,1% eram realmente fraudes |
+| **Recall (Fraude)** | **`0.7551`** | O modelo conseguiu capturar 75,5% de todas as fraudes reais |
+| **F1-Score (Fraude)** | **`0.8132`** | Equilíbrio harmônico entre Precision e Recall na classe alvo |
 
 ### Matriz de Confusão (Validação)
 
@@ -59,16 +59,16 @@ Por isso, a avaliação foi direcionada para a **classe minoritária (`Class = 1
 | **`0` (Legítima)** | **56.865** (Verdadeiro Negativo) | 10 (Falso Positivo) |
 | **`1` (Fraude)** | 24 (Falso Negativo) | **74** (Verdadeiro Positivo) |
 
-*(Fonte: execução do notebook com 56.973 transações no conjunto de validação)*[cite: 1]
+*(Fonte: execução do notebook com 56.973 transações no conjunto de validação)*
 
 ### 💡 Análise do Baseline
-Mesmo sem ajuste de hiperparâmetros, o `RandomForestClassifier` alcançou um ponto de partida muito consistente[cite: 1]: **identificou 74 fraudes reais gerando apenas 10 falsos alarmes**[cite: 1]. Ainda assim, 24 fraudes passaram despercebidas[cite: 1], o que reforça o espaço para melhorias nas próximas etapas.
+Mesmo sem ajuste de hiperparâmetros, o `RandomForestClassifier` alcançou um ponto de partida muito consistente: **identificou 74 fraudes reais gerando apenas 10 falsos alarmes**. Ainda assim, 24 fraudes passaram despercebidas, o que reforça o espaço para melhorias nas próximas etapas.
 
 ---
 
 ## 🗺️ Próximos Passos (Roadmap)
 
-- [x] Construção do Pipeline Baseline com `RandomForestClassifier`[cite: 1]
+- [x] Construção do Pipeline Baseline com `RandomForestClassifier`
 - [ ] Implementar e comparar com **Regressão Logística** (`LogisticRegression`)
 - [ ] Testar técnicas de balanceamento / ajuste de *threshold* de probabilidade
 - [ ] Realizar ajuste de hiperparâmetros (*Hyperparameter Tuning* com CrossValidator)
