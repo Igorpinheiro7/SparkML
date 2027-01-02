@@ -1,3 +1,6 @@
+<img width="751" height="500" alt="synthetic-identity-fraud-detection-ai" src="https://github.com/user-attachments/assets/668ede7d-59f1-408d-8867-f7f8b7d1c496" />
+
+
 # 💳 Detecção de Fraudes em Cartões de Crédito com PySpark ML
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
