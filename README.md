@@ -1,3 +1,7 @@
+
+<img width="751" height="500" alt="synthetic-identity-fraud-detection-ai" src="https://github.com/user-attachments/assets/668ede7d-59f1-408d-8867-f7f8b7d1c496" />
+
+
 # SparkML
 Este repositório foi criado para armazenar alguns exemplos e projetos realizados da matéria de Big Data da Unicamp, abaixo vou deixxar o link do dataset para vocês baixarem e realizar a execução dos blocos de código do Notbook, não subir o arquivo csv no repositório porque o dataset é grande.
 
