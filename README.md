@@ -84,3 +84,11 @@ Mesmo sem ajuste de hiperparâmetros, o `RandomForestClassifier` alcançou um po
 1. Faça o clone deste repositório:
    ```bash
    git clone [https://github.com/Igorpinheiro7/SparkML.git](https://github.com/Igorpinheiro7/SparkML.git)
+
+---
+
+## 👨‍💻 Autor
+
+Igor Costa Pinheiro
+
+Pós-graduando em Data Science — UNICAMP | Analista de Dados
