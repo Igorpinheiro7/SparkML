@@ -1,10 +1,83 @@
+# 💳 Detecção de Fraudes em Cartões de Crédito com PySpark ML
 
-<img width="751" height="500" alt="synthetic-identity-fraud-detection-ai" src="https://github.com/user-attachments/assets/668ede7d-59f1-408d-8867-f7f8b7d1c496" />
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
 
+Repositório criado para armazenar projetos práticos desenvolvidos na disciplina de **Big Data I** da **UNICAMP** (Prof. Ulisses Martins Dias)[cite: 1]. 
 
-# SparkML
-Este repositório foi criado para armazenar alguns exemplos e projetos realizados da matéria de Big Data da Unicamp, abaixo vou deixxar o link do dataset para vocês baixarem e realizar a execução dos blocos de código do Notbook, não subir o arquivo csv no repositório porque o dataset é grande.
+Este projeto apresenta um **Pipeline de Aprendizado Supervisionado utilizando PySpark MLlib** para detectar transações fraudulentas em um cenário de dados altamente desbalanceados[cite: 1]. Atualmente, o repositório contém o **modelo Baseline** (sem *tuning* de hiperparâmetros), que servirá como ponto de partida para futuras iterações e comparações com outros algoritmos[cite: 1].
 
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+---
 
-Bem Pessoal este é um Pipeline de Pyspark com Machine Learning, neste repositório está o meu Baseline o projeto sem Tuning e sem ajustes de Hiperparâmetros, e é algo que vou ajustando com o tempo, utilizei o algoritmo chamado RandomForest no meu baseline, onde obteve uma Acurácia de 99% o que é legal, mas é bastante intrigante, pelo fato de os dados ter mais transações não fraudulentas do que fraudulentas, mostra que essa não é uma métrica que devemos fixar os nossos olhos para avaliar o nosso modelo, partindo desse pressuposto analisei outras métricas para chegar a uma conclusão, observei o Recall, a Precisão e a AUC, e ambos estão convergindo ali na casa dos 70 a 77%, o que mostra um bom desempenho levando em conta o fato de eu não realizar ajustes de hiperparâmetros até o momento, significa que estamos no caminho certo e não posso descartar totalmente esse meu baseline que é o ponto de partida para realizar uma previsão consistente, irei fazer outros testes com outros algoritmos a exemplo da Regressão Logística, para fazer a comparação entre os dois modelos.
+## 📊 Sobre o Dataset
+
+Os dados utilizados vêm do clássico conjunto **Credit Card Fraud Detection**, disponível no Kaggle[cite: 1]. 
+
+> **⚠️ Importante:** Devido ao tamanho do arquivo, o `creditcard.csv` **não** foi enviado para este repositório. Para executar o notebook, faça o download diretamente pelo link abaixo e coloque o arquivo na raiz do projeto[cite: 1]:
+> * 🔗 **[Download no Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)**[cite: 1]
+
+### Dicionário de Dados
+O dataset contém **284.807 transações** divididas em 31 colunas[cite: 1]:
+* `Time`: Tempo decorrido em segundos entre a transação e a primeira transação do dataset[cite: 1].
+* `V1` a `V28`: Variáveis numéricas resultantes de uma transformação PCA (dados sensíveis anonimizados)[cite: 1].
+* `Amount`: Valor financeiro da transação[cite: 1].
+* `Class` *(Target)*: `0` = Transação legítima | `1` = Transação fraudulenta[cite: 1].
+
+---
+
+## ⚙️ Arquitetura do Pipeline (PySpark)
+
+O fluxo de Machine Learning foi construído utilizando a API de `Pipeline` do Spark ML para garantir reprodutibilidade e organização[cite: 1]:
+
+1. **Ingestão e Inspeção:** Leitura do CSV com `inferSchema=True` e verificação das 284.807 linhas[cite: 1].
+2. **Pré-processamento (`VectorAssembler`):** Agrupamento das 30 variáveis numéricas (`Amount`, `Time`, `V1`–`V28`) em uma única coluna vetorial chamada `features`[cite: 1].
+3. **Divisão dos Dados:** Split aleatório de **80% para treino** (227.834 linhas) e **20% para validação** (56.973 linhas), com `seed=42`[cite: 1].
+4. **Modelagem (Baseline):** `RandomForestClassifier` configurado com `numTrees=50`[cite: 1].
+
+---
+
+## 📈 Resultados do Modelo Baseline
+
+Por se tratar de um dataset onde a grande maioria das transações é legítima, **olhar apenas para a Acurácia (99,94%) é uma armadilha**[cite: 1]. Um modelo que previsse apenas transações normais teria uma acurácia altíssima, mas falharia em seu objetivo principal.
+
+Por isso, a avaliação foi direcionada para a **classe minoritária (`Class = 1`, Fraude)**[cite: 1]:
+
+| Métrica | Valor | Foco |
+| :--- | :---: | :--- |
+| **Accuracy (Global)** | `99.94%` (`0.999403`) | Apenas referência geral (enganosa em dados desbalanceados)[cite: 1] |
+| **F1 Ponderado (Global)** | `99.94%` (`0.999380`) | Média ponderada considerando o desbalanceamento[cite: 1] |
+| **PR-AUC** | **`0.7661`** | Principal métrica para dados desbalanceados[cite: 1] |
+| **Precision (Fraude)** | **`0.8810`** | Dos alertas de fraude emitidos, 88,1% eram realmente fraudes[cite: 1] |
+| **Recall (Fraude)** | **`0.7551`** | O modelo conseguiu capturar 75,5% de todas as fraudes reais[cite: 1] |
+| **F1-Score (Fraude)** | **`0.8132`** | Equilíbrio harmônico entre Precision e Recall na classe alvo[cite: 1] |
+
+### Matriz de Confusão (Validação)
+
+| Real \ Previsto | `0` (Legítima) | `1` (Fraude) |
+| :--- | :---: | :---: |
+| **`0` (Legítima)** | **56.865** (Verdadeiro Negativo) | 10 (Falso Positivo) |
+| **`1` (Fraude)** | 24 (Falso Negativo) | **74** (Verdadeiro Positivo) |
+
+*(Fonte: execução do notebook com 56.973 transações no conjunto de validação)*[cite: 1]
+
+### 💡 Análise do Baseline
+Mesmo sem ajuste de hiperparâmetros, o `RandomForestClassifier` alcançou um ponto de partida muito consistente[cite: 1]: **identificou 74 fraudes reais gerando apenas 10 falsos alarmes**[cite: 1]. Ainda assim, 24 fraudes passaram despercebidas[cite: 1], o que reforça o espaço para melhorias nas próximas etapas.
+
+---
+
+## 🗺️ Próximos Passos (Roadmap)
+
+- [x] Construção do Pipeline Baseline com `RandomForestClassifier`[cite: 1]
+- [ ] Implementar e comparar com **Regressão Logística** (`LogisticRegression`)
+- [ ] Testar técnicas de balanceamento / ajuste de *threshold* de probabilidade
+- [ ] Realizar ajuste de hiperparâmetros (*Hyperparameter Tuning* com CrossValidator)
+- [ ] Expandir a análise com foco em impacto financeiro e redução de falsos negativos
+
+---
+
+## 🚀 Como Executar
+
+1. Faça o clone deste repositório:
+   ```bash
+   git clone [https://github.com/Igorpinheiro7/SparkML.git](https://github.com/Igorpinheiro7/SparkML.git)
